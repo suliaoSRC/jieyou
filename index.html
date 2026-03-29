@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>解忧小店 · 卡皮巴拉的签</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --warm:#F5E6D3;--cream:#FFF8F0;--brown:#8B6F47;--brown-dark:#6B5335;
+  --orange:#E8915A;--orange-light:#F4B183;--green:#7BAE7F;--green-dark:#5A8F5C;
+  --text:#4A3728;--text-light:#8B7B6B;--gold:#D4A853;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Serif SC',-apple-system,'PingFang SC','Microsoft YaHei',serif;
+  background:var(--cream);color:var(--text);overflow-x:hidden;min-height:100vh;
+  padding-bottom: 20px;
+}
+
+/* ===== FLOATING PARTICLES ===== */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{
+  position:absolute;border-radius:50%;opacity:0;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{opacity:0;transform:translateY(100vh) rotate(0deg) scale(0)}
+  10%{opacity:.6}
+  90%{opacity:.6}
+  100%{opacity:0;transform:translateY(-10vh) rotate(360deg) scale(1)}
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container{
+  position:relative;z-index:1;
+  max-width:100%;margin:0 auto;padding:1.2rem 1rem;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  padding-bottom: 1rem;
+}
+
+/* ===== HEADER ===== */
+.shop-header{text-align:center;margin-bottom:1.2rem;animation:fadeInDown .8s ease}
+.shop-sign{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--brown),var(--brown-dark));
+  color:var(--cream);padding:6px 20px;border-radius:20px;
+  font-size:.65rem;letter-spacing:3px;margin-bottom:.8rem;
+  box-shadow:0 4px 12px rgba(139,111,71,0.3);
+}
+.shop-title{
+  font-size:1.6rem;font-weight:700;color:var(--brown-dark);
+  margin-bottom:.2rem;line-height:1.4;
+}
+.shop-subtitle{font-size:.75rem;color:var(--text-light);line-height:1.6}
+
+/* ===== CAPYBARA SVG ===== */
+.capybara-wrap{
+  position:relative;width:200px;height:200px;margin:0 auto 1.2rem;
+  animation:fadeIn .8s ease .3s both;
+}
+.capybara-svg-container{
+  width:100%;height:100%;
+  border-radius:50%;
+  box-shadow:0 8px 30px rgba(139,111,71,0.2);
+  transition:transform .5s cubic-bezier(.175,.885,.32,1.275);
+}
+.capybara-wrap:hover .capybara-svg-container{transform:scale(1.03)}
+.capybara-glow{
+  position:absolute;inset:-15px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,145,90,0.15),transparent 70%);
+  animation:pulse 3s ease-in-out infinite;z-index:-1;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.08);opacity:1}}
+
+/* ===== SPEECH BUBBLE ===== */
+.speech-bubble{
+  position:relative;background:#fff;border-radius:16px;
+  padding:.8rem 1.2rem;margin-bottom:1.5rem;
+  box-shadow:0 4px 16px rgba(0,0,0,0.06);
+  font-size:.8rem;color:var(--text);line-height:1.6;
+  text-align:center;min-height:50px;
+  display:flex;align-items:center;justify-content:center;
+  animation:fadeIn .8s ease .5s both;
+  transition:all .5s;
+  max-width: 100%;
+  word-break: break-word;
+}
+.speech-bubble::after{
+  content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);
+  border:8px solid transparent;border-top-color:#fff;
+}
+.speech-bubble.shake{animation:shake .5s ease}
+
+/* ===== FORTUNE TUBE ===== */
+.fortune-area{
+  position:relative;width:160px;margin:0 auto 1.5rem;
+  animation:fadeIn .8s ease .6s both;
+}
+.tube{
+  width:60px;height:120px;margin:0 auto;
+  background:linear-gradient(180deg,#D4A853,#C49A3C,#B8922F);
+  border-radius:6px 6px 9px 9px;
+  box-shadow:inset 0 -15px 20px rgba(0,0,0,0.15),0 6px 20px rgba(0,0,0,0.1);
+  position:relative;overflow:hidden;
+  border:2px solid #E8C55A;
+}
+.tube::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:15px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.3),transparent);
+  border-radius:4px 4px 0 0;
+}
+.sticks{
+  position:absolute;top:8px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;gap:2px;
+}
+.stick{
+  width:4px;height:60px;border-radius:2px;
+  transition:transform .3s;
+}
+.stick:nth-child(odd){background:linear-gradient(180deg,#E8C55A,#D4A853);transform:rotate(-2deg)}
+.stick:nth-child(even){background:linear-gradient(180deg,#F0D080,#E8C55A);transform:rotate(2deg)}
+.stick.active{animation:stickRise .6s ease forwards}
+@keyframes stickRise{
+  0%{transform:translateY(0)}
+  40%{transform:translateY(-40px)}
+  60%{transform:translateY(-35px)}
+  100%{transform:translateY(-45px);opacity:0}
+}
+
+/* ===== DRAW BUTTON ===== */
+.draw-btn{
+  position:relative;
+  background:linear-gradient(135deg,var(--orange),#D47A3A);
+  color:#fff;border:none;padding:14px 36px;border-radius:40px;
+  font-size:1rem;font-weight:600;cursor:pointer;
+  font-family:inherit;letter-spacing:1px;
+  box-shadow:0 5px 20px rgba(232,145,90,0.4);
+  transition:all .3s cubic-bezier(.175,.885,.32,1.275);
+  animation:fadeIn .8s ease .8s both;
+  overflow:hidden;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  max-width: 240px;
+}
+.draw-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent,rgba(255,255,255,0.2),transparent);
+  transform:translateX(-100%);
+  transition:transform .6s;
+}
+.draw-btn:hover::before{transform:translateX(100%)}
+.draw-btn:hover{
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 8px 30px rgba(232,145,90,0.5);
+}
+.draw-btn:active{transform:translateY(0) scale(.98)}
+.draw-btn.drawing{
+  pointer-events:none;
+  animation:btnPulse 1s ease infinite;
+}
+@keyframes btnPulse{
+  0%,100%{box-shadow:0 5px 20px rgba(232,145,90,0.4)}
+  50%{box-shadow:0 5px 30px rgba(232,145,90,0.7)}
+}
+
+/* ===== FORTUNE CARD ===== */
+.fortune-overlay{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(74,55,40,0.6);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:all .5s;
+  padding:1rem;
+}
+.fortune-overlay.show{opacity:1;visibility:visible}
+
+.fortune-card{
+  background:linear-gradient(180deg,#FFFDF8,#FFF8F0);
+  border-radius:20px;padding:2rem 1.5rem;
+  max-width:90%;width:100%;
+  max-width:400px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+  transform:translateY(30px) scale(.9);
+  transition:transform .6s cubic-bezier(.175,.885,.32,1.275);
+  text-align:center;position:relative;overflow:hidden;
+  border:2px solid rgba(212,168,83,0.3);
+}
+.fortune-overlay.show .fortune-card{transform:translateY(0) scale(1)}
+
+.fortune-card::before{
+  content:'';position:absolute;top:-40%;left:-40%;width:180%;height:180%;
+  background:radial-gradient(circle at 30% 20%,rgba(232,145,90,0.08),transparent 50%),
+             radial-gradient(circle at 70% 80%,rgba(123,174,127,0.08),transparent 50%);
+  animation:cardShimmer 8s ease-in-out infinite;
+}
+@keyframes cardShimmer{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  33%{transform:translate(8px,-8px) rotate(1deg)}
+  66%{transform:translate(-8px,8px) rotate(-1deg)}
+}
+
+.fortune-top{
+  position:relative;z-index:1;
+}
+.fortune-luck{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--gold),#E8C55A);
+  color:var(--brown-dark);padding:5px 16px;border-radius:16px;
+  font-size:.7rem;font-weight:700;letter-spacing:1px;
+  margin-bottom:1rem;
+  box-shadow:0 3px 10px rgba(212,168,83,0.3);
+}
+.fortune-capy-container{
+  width:100px;height:100px;border-radius:50%;margin:0 auto 1rem;
+  box-shadow:0 5px 20px rgba(139,111,71,0.15);
+  border:2px solid rgba(212,168,83,0.3);
+  overflow: hidden;
+}
+.fortune-divider{
+  width:50px;height:2px;margin:0 auto 1rem;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.fortune-label{
+  font-size:.7rem;color:var(--text-light);letter-spacing:2px;
+  margin-bottom:.6rem;
+}
+.fortune-text{
+  position:relative;z-index:1;
+  font-size:.95rem;line-height:1.7;color:var(--text);
+  margin-bottom:1.2rem;
+  min-height:50px;
+  display:flex;align-items:center;justify-content:center;
+  padding: 0 0.5rem;
+}
+.fortune-blessing{
+  position:relative;z-index:1;
+  font-size:.75rem;line-height:1.6;
+  padding:.8rem;background:rgba(123,174,127,0.08);
+  border-radius:10px;margin-bottom:1.2rem;
+  border:1px solid rgba(123,174,127,0.15);
+  color:var(--text);
+}
+.fortune-close{
+  position:relative;z-index:1;
+  background:linear-gradient(135deg,var(--brown),var(--brown-dark));
+  color:var(--cream);border:none;padding:10px 28px;border-radius:25px;
+  font-size:.8rem;cursor:pointer;font-family:inherit;
+  letter-spacing:1px;transition:all .3s;
+  box-shadow:0 4px 12px rgba(107,83,53,0.3);
+  width: 100%;
+  max-width: 200px;
+}
+.fortune-close:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(107,83,53,0.4)}
+
+/* ===== HISTORY ===== */
+.history{
+  width:100%;margin-top:1.5rem;animation:fadeIn .8s ease 1s both;
+  max-width: 500px;
+}
+.history-title{
+  font-size:.75rem;color:var(--text-light);text-align:center;
+  margin-bottom:.8rem;letter-spacing:1px;
+}
+.history-list{
+  display:flex;flex-direction:column;gap:.5rem;
+  max-height:240px;overflow-y:auto;
+  padding-right:.3rem;
+}
+.history-list::-webkit-scrollbar{width:3px}
+.history-list::-webkit-scrollbar-thumb{background:var(--orange-light);border-radius:2px}
+.history-item{
+  background:#fff;border-radius:10px;padding:.6rem .8rem;
+  font-size:.75rem;color:var(--text);line-height:1.5;
+  box-shadow:0 2px 6px rgba(0,0,0,0.04);
+  border-left:2px solid var(--orange-light);
+  animation:slideIn .4s ease;
+  display:flex;gap:.5rem;align-items:flex-start;
+}
+.history-num{
+  flex-shrink:0;width:20px;height:20px;border-radius:50%;
+  background:var(--orange-light);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;font-weight:700;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  text-align:center;padding:1.5rem 0 1rem;
+  font-size:.65rem;color:var(--text-light);letter-spacing:1px;
+  position:relative;z-index:1;
+  margin-top: auto;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:480px){
+  .container{padding:1rem 0.8rem}
+  .shop-title{font-size:1.4rem}
+  .capybara-wrap{width:180px;height:180px}
+  .fortune-card{padding:1.5rem 1.2rem}
+  .draw-btn{padding:12px 30px;font-size:.9rem}
+  .speech-bubble{font-size:.75rem}
+  .fortune-text{font-size:.9rem}
+  .fortune-blessing{font-size:.7rem}
+  .shop-subtitle{font-size:.7rem}
+  .shop-sign{padding:5px 16px;font-size:.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Particles -->
+<div class="particles" id="particles"></div>
+
+<div class="container">
+  <!-- Header -->
+  <div class="shop-header">
+    <div class="shop-sign">✦ 解忧小店 ✦</div>
+    <h1 class="shop-title">卡皮巴拉的签</h1>
+    <p class="shop-subtitle">心情不好的时候<br>来抽一根签吧，它会告诉你一个开心的小办法</p>
+  </div>
+
+  <!-- Capybara SVG -->
+  <div class="capybara-wrap">
+    <div class="capybara-glow"></div>
+    <div class="capybara-svg-container">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <ellipse cx="50" cy="60" rx="35" ry="25" fill="#A89578"/>
+        <!-- Ears -->
+        <circle cx="35" cy="35" r="8" fill="#A89578"/>
+        <circle cx="65" cy="35" r="8" fill="#A89578"/>
+        <!-- Eyes -->
+        <circle cx="40" cy="50" r="4" fill="#4A3728"/>
+        <circle cx="60" cy="50" r="4" fill="#4A3728"/>
+        <!-- Nose -->
+        <ellipse cx="50" cy="58" rx="5" ry="3" fill="#8B6F47"/>
+        <!-- Mouth -->
+        <path d="M45 65 Q50 70 55 65" stroke="#8B6F47" stroke-width="1.5" fill="none"/>
+        <!-- Animation for eyes blinking -->
+        <animateTransform attributeName="transform" type="scale" values="1,1;1,0.8;1,1" dur="4s" repeatCount="indefinite" begin="0s" calcMode="spline" keyTimes="0;0.1;0.2;1" keySplines="0 0.5 0.5 1;0 0.5 0.5 1;0 0.5 0.5 1"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Speech Bubble -->
+  <div class="speech-bubble" id="speechBubble">
+    欢迎来到解忧小店～点击下面的按钮，让我帮你抽一根签吧 🍃
+  </div>
+
+  <!-- Fortune Tube -->
+  <div class="fortune-area">
+    <div class="tube">
+      <div class="sticks" id="sticks">
+        <div class="stick"></div><div class="stick"></div><div class="stick"></div>
+        <div class="stick"></div><div class="stick"></div><div class="stick"></div>
+        <div class="stick"></div><div class="stick"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Draw Button -->
+  <button class="draw-btn" id="drawBtn" onclick="drawFortune()">
+    🎋 抽一根签
+  </button>
+
+  <!-- History -->
+  <div class="history" id="historySection" style="display:none">
+    <div class="history-title">— 历史签文 —</div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+  <div class="footer">解忧小店 · 愿你每天都开心 🌿</div>
+</div>
+
+<!-- Fortune Overlay -->
+<div class="fortune-overlay" id="fortuneOverlay" onclick="closeFortune(event)">
+  <div class="fortune-card" id="fortuneCard">
+    <div class="fortune-top">
+      <div class="fortune-luck" id="fortuneLuck">大吉 🌟</div>
+      <div class="fortune-capy-container">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body -->
+          <ellipse cx="50" cy="60" rx="35" ry="25" fill="#A89578"/>
+          <!-- Ears -->
+          <circle cx="35" cy="35" r="8" fill="#A89578"/>
+          <circle cx="65" cy="35" r="8" fill="#A89578"/>
+          <!-- Eyes -->
+          <circle cx="40" cy="50" r="4" fill="#4A3728"/>
+          <circle cx="60" cy="50" r="4" fill="#4A3728"/>
+          <!-- Nose -->
+          <ellipse cx="50" cy="58" rx="5" ry="3" fill="#8B6F47"/>
+          <!-- Mouth -->
+          <path d="M45 65 Q50 70 55 65" stroke="#8B6F47" stroke-width="1.5" fill="none"/>
+          <!-- Breathing animation -->
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,1;0,0" dur="3s" repeatCount="indefinite" begin="0s" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.5 0 0.5 1;0.5 0 0.5 1"/>
+        </svg>
+      </div>
+      <div class="fortune-divider"></div>
+      <div class="fortune-label">✦ 今 日 签 文 ✦</div>
+    </div>
+    <div class="fortune-text" id="fortuneText"></div>
+    <div class="fortune-blessing" id="fortuneBlessing"></div>
+    <button class="fortune-close" onclick="closeFortune()">收下这根签 💛</button>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const fortunes = [
+  "闭眼晒背15分钟，感受阳光像毯子一样裹住你",
+  "泡个热水澡，加浴盐或泡泡浴，敷面膜听音乐",
+  "用力闻剥开的橙子或柚子，让香气爆开在指尖",
+  "专注撸猫、狗或毛绒玩具5分钟，感受毛茸茸的治愈",
+  "点一份特辣的食物，让味觉轰炸坏情绪",
+  "慢慢吃一颗黑巧克力，或舀一大口冰淇淋",
+  "手捧热茶或热可可，感受温度从掌心到胃",
+  "在浴室放声唱歌，利用水声和回音当伴奏",
+  "铺上新洗的、有洗衣液香气的床单，在上面滚一圈",
+  "穿上最旧最舒服的T恤和宽松的裤子，立刻瘫进沙发",
+  "给自己按摩，捏虎口、揉耳垂、按太阳穴",
+  "设定1小时闹钟睡个回笼觉，醒来感觉像重置了心情",
+  "快速冲3秒冷水澡刺激一下，然后大笑自己疯了",
+  "点燃香薰，盯着火苗看5分钟，让香味弥漫房间",
+  "狠狠拍几下枕头，然后埋进去深吸一口气",
+  "用力嚼薯片、苹果或炸鸡，听食物咔嚓的脆响",
+  "光脚踩在地板或草地上，感受冰凉或发痒的触感",
+  "戴上耳机听重低音音乐，让震动从耳朵传遍全身",
+  "整理冰箱，扔掉过期食物，把饮料摆整齐",
+  "给自己涂身体乳，慢慢从脚踝涂到肩膀",
+  "拼一幅100片以下的拼图，完成后会有成就感",
+  "抄一首喜欢的歌词，用不同颜色的笔，写完贴在墙上",
+  "给绿植擦叶子，看着灰尘被擦掉，叶子变亮",
+  "叠衣服，按颜色排列，叠成豆腐块",
+  "躺下来看云或星空，想象云或星星的形状故事",
+  "整理手机相册，删掉模糊截图，建一个「开心时刻」文件夹",
+  "数一遍存钱罐里的硬币，即使很少",
+  "给玩偶排排坐，调整它们的位置，让它们「开会」",
+  "跟着短视频画简笔画，画得再丑也没人评分",
+  "玩一局消除类小游戏，无脑点点点，听过关的音效",
+  "给一件有回忆的旧物拍照，加滤镜存为仅自己可见",
+  "观察窗外路过的行人或地上的蚂蚁，猜他们要去哪里",
+  "用洗洁精和水自制泡泡液，用吸管吹出彩色泡泡",
+  "动手修理一样小东西，比如换灯泡或拧紧螺丝",
+  "用棉签给键盘清灰，一个个键仔细抠干净",
+  "翻看三年前的老照片，感慨「原来我也年轻过」",
+  "给指甲涂一个纯色，涂出界也没关系，反正没人看见",
+  "只看无脑甜宠剧里的吻戏和告白片段，跳过虐的部分",
+  "跟着主播跳最魔性的那段健身操，动作不标准也行",
+  "给朋友发一条「哈哈哈」，不解释原因",
+  "用力打枕头，想象它是所有烦恼，打到手酸",
+  "把所有怨气写在一封信里，然后撕碎或烧掉",
+  "用力跑步直到喘不过气，然后瘫坐在地上大口呼吸",
+  "在纸飞机上写烦心事，从窗口扔出去，再捡回来撕掉",
+  "关着窗帘像触电一样乱扭身体，跳奇怪的舞",
+  "在文档里敲一段乱码「asdfghjkl」，然后全部删掉",
+  "把广告传单撕成雪花，最后再扫起来",
+  "一粒粒捏爆泡泡纸，听噼里啪啦的声音",
+  "对着窗外大声学动物叫，比如「喵」或「啊呜」",
+  "像猩猩一样捶打胸口，发出「呜呜」声",
+  "哭过后用冰勺子敷眼睛，消肿也让心情平静",
+  "憋气30秒，松口后觉得「活着真好」",
+  "原地转圈直到头晕，然后躺下看天花板旋转",
+  "在无人的房间或冲马桶时大喊一声「去他的」",
+  "把闹钟悄悄拨快5分钟，小小地欺骗一下时间",
+  "用左手写自己的名字，丑得让你笑出来",
+  "把柠檬汁挤进水里，看它在水中炸开，然后喝掉",
+  "折三架不同样式的纸飞机，比赛哪架飞得远",
+  "用拳头垫着枕头锤一下墙，然后对自己说「好了」",
+  "不用连续，原地跳100下，数完就行",
+  "给五年后的自己写一句话，塞进钱包或手机壳",
+  "花10分钟读完一本绘本，比如《猜猜我有多爱你》",
+  "蹲下来用微距给路边的野花拍照",
+  "只整理一个抽屉，享受局部有序的快乐",
+  "学习折纸鹤，折1只也行，不必非折完100只",
+  "给外卖员写一条详细的好评",
+  "回忆一件小事，并写下来「今天/昨天/上周，有一件小事是…」",
+  "把微信头像换成自己的童年照",
+  "对家里的植物说一句话，比如「你今天很绿，加油」",
+  "列出10件你做到过的事，哪怕只是「昨天早睡了」",
+  "翻看自己点赞数多的朋友圈，复习被爱的证据",
+  "给家人发一条「突然想你」，不用解释太多",
+  "把硬币存进一个特定的罐子，命名为「快乐基金」",
+  "读一首短诗，比如海桑或谷川俊太郎的作品，抄下来贴在冰箱上",
+  "给未来的自己录一段语音，说说此刻的心情",
+  "把一面镜子擦到反光，对镜子里的人说「你好」",
+  "用魔术贴把散落的充电线一根根绑好",
+  "在窗台摆一个捡来的石头或松果",
+  "做一件没用的事，比如数一包M&M豆每种颜色有几颗",
+  "记录此刻的天气和一句话心情，存为草稿",
+  "买一枝打折的花，插在杯子里",
+  "提前一站下公交车，走一段没走过的路",
+  "煮一碗泡面，加蛋加肠，做成豪华版",
+  "看一集童年动画片，比如《猫和老鼠》",
+  "给手机换一张明亮可爱的壁纸",
+  "做一次深呼吸：吸气4秒、屏住7秒、呼气8秒，重复5次",
+  "涂上口红或喷点香水，只给自己闻，倒垃圾时也能用",
+  "买一个小时候想吃但没舍得买的零食，比如大大泡泡糖",
+  "把两只袜子穿成不同的颜色，左右脚各一色",
+  "允许自己什么都不做，纯粹发呆1小时",
+  "往枕头上洒一点薰衣草喷雾",
+  "吃水果前先深深地闻一闻它的香气",
+  "双手交叉抱住自己的肩膀，轻轻拍一拍",
+  "看搞笑动物视频，比如柯基摔跤或熊猫打滚",
+  "换一条不熟悉的路回家，假装在陌生城市探险",
+  "买一杯热咖啡或奶茶，不喝，就捧在手里暖着",
+  "大声对自己说一句「辛苦了」，然后摸摸自己的头",
+  "告诉自己「今天可以不开心，明天再说」",
+  "点一份小时候最爱吃的菜，让回忆里的味道陪你",
+  "闭上眼睛，做三次深呼吸",
+  "吃一块最喜欢的巧克力/甜点",
+  "泡一杯热可可或花草茶，慢慢品尝",
+  "听一首让你心情立刻变好的歌（可以创建一个「快乐歌单」）",
+  "看一集你最喜欢的搞笑综艺或动画片",
+  "撸猫/撸狗（如果有的话），或者看可爱的动物视频",
+  "闻一闻让你感到安心的香味（香薰、精油、喜欢的香水）",
+  "洗个热水澡，点上香薰蜡烛",
+  "穿上最舒服的家居服或毛绒拖鞋",
+  "给自己一个大大的拥抱，对着镜子说「你很棒」",
+  "深呼吸几次，感受空气进入身体的感觉",
+  "整理一下桌面或一个小角落",
+  "出门散步15分钟，晒晒太阳",
+  "做5-10分钟的简单拉伸或瑜伽",
+  "跳一段你喜欢的舞，哪怕只有你自己看",
+  "整理手机相册，删除不需要的截图",
+  "给家里的植物浇水，和它们说说话",
+  "尝试做一道新的、简单的菜或饮品",
+  "清理电脑桌面，把文件分分类",
+  "做10个开合跳或原地跑",
+  "铺开瑜伽垫，随便躺一会儿",
+  "给一个很久没联系但关系很好的朋友发条消息",
+  "和家人打个电话，聊聊家常",
+  "在社交媒体上给喜欢的人或内容点个赞、留个温暖的评论",
+  "回忆并写下三件最近发生的、让你觉得温暖的小事",
+  "如果愿意，可以和信任的人聊聊你的不开心",
+  "看一张让你感到幸福的合影",
+  "计划一次未来的、哪怕是想象中的小旅行",
+  "对快递员、服务员等说声「谢谢」",
+  "想象给远方的朋友寄一张明信片，写上祝福",
+  "加入一个你感兴趣的线上社群或论坛，看看大家在聊什么",
+  "读几页你喜欢的书",
+  "看一部经典的、治愈系的电影",
+  "玩一会儿轻松的、不费脑的小游戏",
+  "听一段你喜欢的播客或有声书",
+  "看一个知识类或手工类的短视频",
+  "重温你小时候喜欢的动画片或故事",
+  "看一场线上演唱会或音乐节的录像",
+  "浏览博物馆或美术馆的线上展览",
+  "看一段旅行博主的视频，云旅游一下",
+  "听一段相声或脱口秀",
+  "拿出纸笔，随便涂鸦或写写画画",
+  "拼一小盒拼图",
+  "折纸，比如折一只纸鹤或纸飞机",
+  "用彩笔或蜡笔涂色（可以找一些免费的涂色页）",
+  "尝试写一首小诗，哪怕只有两句",
+  "用橡皮泥或黏土捏一个可爱的小东西",
+  "整理你的歌单，给它起个有趣的名字",
+  "拍一张搞怪的自拍照（不一定要发出去）",
+  "给自己设计一个简单的发型（哪怕是想象中的）",
+  "用旧杂志或传单剪贴一幅画",
+  "买一束鲜花或一盆小绿植给自己",
+  "下单买一本你种草很久的书",
+  "点一份你平时舍不得吃的外卖",
+  "买一张彩票，给自己一个小小的期待",
+  "给自己买一双可爱的袜子",
+  "换一个可爱的手机壳或壁纸",
+  "买一个香香的护手霜或身体乳",
+  "给自己买一个喜欢口味的冰淇淋",
+  "买一个解压小玩具",
+  "把购物车里一件喜欢但不贵的东西买下来",
+  "列出你最喜欢的5部电影/书籍/歌曲",
+  "写下你拥有的3个优点",
+  "计划一下周末可以做的3件小事",
+  "写下你今年最想实现的1个小目标",
+  "列出你吃过的最好吃的5样东西",
+  "写下你最近一次开怀大笑是因为什么",
+  "列出你手机里最有趣的3个表情包",
+  "写下你最喜欢的季节和原因",
+  "列出你认识的人里最有趣的3个人",
+  "写下你最近学到的一个新知识",
+  "换一套干净的床单被套",
+  "把房间里的灯换成暖色调的灯泡",
+  "在房间里放一点轻松的音乐作为背景音",
+  "整理你的衣柜，把不穿的衣服叠好",
+  "清理冰箱，扔掉过期的食物",
+  "给你的手机或电脑屏幕擦一擦",
+  "把你的鞋子摆放整齐",
+  "整理你的化妆品或洗漱用品",
+  "清理你的钱包，扔掉没用的票据",
+  "给家里的某个小物件换个位置，带来新鲜感",
+  "学习一句新的外语问候语",
+  "尝试用非惯用手写字或画画",
+  "看一个5分钟的科普短视频",
+  "学习一个简单的小魔术",
+  "尝试做一道你家乡的特色菜",
+  "学习辨认一种新的星座",
+  "尝试用不同的语气说同一句话",
+  "学习一个简单的手指舞",
+  "尝试用一种新的方式系鞋带",
+  "学习一个冷知识，然后分享给朋友",
+  "想象你中了一笔小奖，你会怎么花？",
+  "闭上眼睛，想象你在一个你最喜欢的地方",
+  "想象你变成了一只鸟，在空中飞翔",
+  "想象你拥有超能力，你最想做什么？",
+  "想象你十年后的自己，会对现在的你说什么？",
+  "想象你开了一家小店，你会卖什么？",
+  "想象你和最喜欢的明星共进晚餐，你们会聊什么？",
+  "想象你回到了童年，你最想玩什么游戏？",
+  "想象你明天醒来，所有烦恼都消失了，你第一件事会做什么？",
+  "想象你就是此刻最幸福的人，这种感觉是什么样的？",
+  "对着镜子给自己一个大大的微笑，哪怕是假笑，坚持10秒",
+  "用478呼吸法：吸气4秒，屏息7秒，呼气8秒，重复3轮",
+  "把不开心的事写在纸上，狠狠揉成球扔进垃圾桶",
+  "吃一颗最爱的糖/巧克力，让甜味在嘴里慢慢化开",
+  "打开窗户，伸个大大的懒腰，大口吸3口新鲜空气",
+  "给自己比个耶，认真说一句「我超棒的，这点小事难不倒我」",
+  "翻出手机里最搞笑的表情包/短视频，笑到出声",
+  "用热水洗个手，搓热掌心捂住脸，感受暖意裹住自己",
+  "捏爆气泡袋/解压玩具，把坏情绪一点点捏碎",
+  "单曲循环一首超治愈/超燃的歌，跟着旋律哼两句",
+  "泡一杯热乎的花茶/奶茶/咖啡，捧着杯子暖手又暖心",
+  "洗个热乎乎的热水澡，让水流冲走所有紧绷和委屈",
+  "换上最软的睡衣，窝在沙发里，裹上厚厚的毛绒毯子",
+  "点上喜欢的香薰/蜡烛，闻着治愈的香味慢慢放空",
+  "去rua软乎乎的小动物，自家的宠物、路边的猫都可以",
+  "看一集治愈系动画，比如《龙猫》《海绵宝宝》《樱桃小丸子》",
+  "听白噪音：雨声、篝火声、海浪声，让乱糟糟的大脑静下来",
+  "给自己做个简单的手膜/脚膜，涂香香的身体乳，好好照顾身体",
+  "买一束新鲜的小花，放在桌前，看着鲜活的颜色就会松快",
+  "咬一口刚出炉的热乎食物，烤红薯、蛋挞、面包，感受碳水的快乐",
+  "出门快走10分钟，看看路边的树、盛开的花、来往的路人",
+  "跟着短视频跳一段无脑操，哪怕只是随便扭扭，动起来就好",
+  "爬几层楼梯，让心跳快一点，坏情绪就追不上你了",
+  "做5分钟拉伸，把紧绷的肩颈、后背、腰腹都舒展开",
+  "去楼下晒10分钟太阳，补补钙，也晒晒心里的阴霾",
+  "跳绳100下，跳不动就歇，主打一个释放，不是完成任务",
+  "去公园喂喂鸽子、小鱼，看看这些鲜活又松弛的小生命",
+  "原地蹦跶20下，把烦恼和委屈都蹦出身体",
+  "骑共享单车兜一圈风，让风把不开心都吹走",
+  "做几个简单的瑜伽体式，比如婴儿式，给自己一个温柔的拥抱",
+  "拼一幅迷你拼图，只专注手里的小碎片，忘记烦心事",
+  "玩一局无脑小游戏，消消乐、贪吃蛇，不用带脑子只管赢",
+  "涂一张涂色画/数字油画，随便涂，不用管好不好看",
+  "整理桌面/抽屉，把乱糟糟的东西归置整齐，心里也跟着敞亮",
+  "撕没用的废纸，撕成细细的碎条，把坏情绪一起撕碎",
+  "看一集无脑甜剧/爽剧，不用带脑子，只管跟着剧情开心",
+  "拼一小段乐高/积木，只专注手里的零件，让大脑歇一歇",
+  "翻一翻小时候的相册，看看那个无忧无虑、笑得灿烂的自己",
+  "给家里的绿植浇浇水、擦擦叶子，感受生机勃勃的力量",
+  "纯发呆10分钟，什么都不想，就让脑子空空的，什么都不用管",
+  "给自己写一封温柔的信，像安慰最好的朋友一样安慰自己",
+  "列一张「我的成就清单」，写下从小到大所有做成的小事",
+  "认真告诉自己：「情绪没有对错，难过一会没关系，我允许自己不开心」",
+  "把脑子里的「我应该」，全都换成「我想要」，放过自己",
+  "给自己录两段语音：一段说尽所有委屈，一段给自己最温柔的安慰",
+  "把烦恼写在备忘录里，设置成「一年后可见」，告诉自己这事一年后根本不算事",
+  "左手抱右肩，右手抱左肩，给自己一个紧实又温暖的拥抱",
+  "对着镜子，认真说5遍「我已经做得很好了」",
+  "把让自己内耗的事一条一条写下来，再一条一条划掉",
+  "给自己放一天「无责任假期」，今天只需要哄自己开心",
+  "给自己买一个小礼物，不用贵，只是专门用来哄自己开心的",
+  "去逛超市，推个购物车，把所有爱吃的零食都放进车里",
+  "点一顿超想吃的外卖，不用管热量，今天开心最大",
+  "去抓娃娃，哪怕只抓到一个小挂件，也能收获满满的成就感",
+  "给自己做一顿好看又好吃的饭，哪怕只是一碗面，也好好摆盘",
+  "逛文具店，买好看的笔、本子、贴纸，治愈感直接拉满",
+  "给好久没联系的好朋友发一句「我想你啦」，随便聊聊闲话",
+  "找个开阔的地方，看一场完整的日落，看着天空慢慢变成橘粉色",
+  "给自己换一张新的手机壁纸/头像，换个样子，换个心情",
+  "把床单被罩都换成干净的，晚上钻进暖乎乎的被窝，幸福感爆棚",
+  "走一条从来没走过的路，看看路边不一样的风景",
+  "尝试一种从来没吃过的小吃，解锁新的味蕾快乐",
+  "去书店，随便翻一本和生活无关的书，看看别人的故事",
+  "学一个超简单的小技能，比如折一朵纸花、一个小魔术",
+  "去美术馆/博物馆逛逛，沉浸式看展，暂时远离生活的烦心事",
+  "给自己编个小辫子，或者换个新发型，换个样子换个心情",
+  "去唱吧/在家K歌，把所有不开心、所有委屈都吼出来",
+  "拍一组氛围感自拍，发现自己好看又可爱的样子",
+  "去花鸟市场逛逛，看看满目的鲜花和小动物，满眼都是生机",
+  "写一张心愿便利贴，贴在床头，悄悄期待未来的小美好",
+  "给外卖小哥/快递员发一句「谢谢，辛苦了」，收获一句暖心的回复",
+  "给路边的流浪猫喂一点猫粮，看着它大口吃饭的样子",
+  "在网上给喜欢的博主留一句暖心的夸奖，传递善意",
+  "把不穿的旧衣服整理出来，捐给需要的人",
+  "帮身边的人一个随手的小忙，收获一句真诚的谢谢",
+  "给爸妈打个电话，听听他们的声音，随便聊聊家常",
+  "在公益平台捐一点点零钱，尽一份小小的心意",
+  "把自己不用的闲置送给需要的人",
+  "给好朋友准备一个小惊喜，哪怕只是一句走心的夸奖",
+  "教别人一个自己会的小技能，收获满满的成就感",
+  "看一部小时候超爱的动画片，找回童年的松弛感",
+  "买一包小时候爱吃的零食，一口回到无忧无虑的年纪",
+  "听一遍学生时代超爱的歌单，瞬间拉回当年的时光",
+  "玩一玩小时候的游戏，比如超级玛丽、俄罗斯方块、翻花绳",
+  "翻一翻以前的朋友圈，看看当年那个开心的自己",
+  "去小时候常去的地方走走，找回当年的简单快乐",
+  "看一集小时候超爱的电视剧，比如《家有儿女》《还珠格格》",
+  "买一个小时候想要但没买到的玩具，弥补童年的小遗憾",
+  "和老同学聊聊天，说说当年的趣事，笑到肚子疼",
+  "折一个纸飞机，用力飞出去，把烦恼也一起带走",
+  "建一个「快乐收藏夹」，把所有开心的小事、照片、聊天记录都存进去",
+  "养一盆超好养活的小植物，看着它慢慢发芽、长大、开花",
+  "学一个自己一直想学的小爱好，画画、弹琴、烘焙、手工都可以",
+  "每周给自己留一段「快乐专属时间」，这段时间只做让自己开心的事",
+  "每天睡前写下3件当天发生的小美好，哪怕只是「今天的云很好看」",
+  "学会拒绝所有让自己不舒服的人和事，大大方方把「不」说出口",
+  "定期断舍离，扔掉没用的东西，也扔掉心里的情绪垃圾",
+  "给自己定一个超小的目标，完成它，收获稳稳的成就感",
+  "多和让自己开心的人待在一起，果断远离消耗你的人",
+  "永远记得：你值得被好好爱着，而第一个要好好爱你的人，永远是你自己"
+];
+const luckyMsgs = [
+  "今日运势：大吉 🌟",
+  "今日运势：中吉 ✨", 
+  "今日运势：小吉 🍀",
+  "今日运势：吉 ☀️",
+  "今日运势：末吉 🌈",
+  "今日运势：半吉 🌸",
+  "今日运势：小吉 🍃",
+  "今日运势：大吉 🎋"
+];
+const blessings = [
+  "卡皮巴拉说：你已经很棒了，今天也要好好爱自己哦 💛",
+  "卡皮巴拉说：不开心也没关系，明天又是新的一天 🌿",
+  "卡皮巴拉说：你值得世界上所有的温柔 🌻",
+  "卡皮巴拉说：慢慢来，不着急，一切都会好的 ☁️",
+  "卡皮巴拉说：记得吃好吃的，好好睡觉，这就是最大的幸福 🍙",
+  "卡皮巴拉说：你的存在本身，就已经是一件很美好的事情了 🦋",
+  "卡皮巴拉说：累了就休息吧，休息不是偷懒哦 🛏️",
+  "卡皮巴拉说：今天也辛苦了，摸摸头 🤗",
+  "卡皮巴拉说：把烦恼交给风吧，它会帮你吹走的 🍃",
+  "卡皮巴拉说：你笑起来真好看，要多笑笑呀 😊",
+  "卡皮巴拉说：每一个小确幸都值得被珍惜 🌈",
+  "卡皮巴拉说：愿你内心平静，如湖水般澄澈 🏞️"
+];
+const speeches = [
+  "欢迎来到解忧小店～点击下面的按钮，让我帮你抽一根签吧 🍃",
+  "来来来，再抽一根吧，说不定有更好的建议哦 🌸",
+  "每一根签都藏着一个小小的快乐秘密 ✨",
+  "不开心的时候就多抽几根，我不介意的 😊",
+  "抽签这种事，讲究一个缘分，你准备好了吗？🎋",
+  "让我看看……今天哪根签最适合你呢 🤔",
+  "别担心，我的签筒里装满了快乐的方法 🌈",
+  "你来了就好，坐下来，抽一根签吧 ☁️",
+  "有时候答案就在你心里，让我来提醒你一下 💭"
+];
+
+let drawCount = 0;
+let history = [];
+let isDrawing = false;
+
+// ===== PARTICLES =====
+(function createParticles(){
+  const container = document.getElementById('particles');
+  const colors = ['#F4B183','#7BAE7F','#D4A853','#E8915A','#C9E4CA','#FFD4A8'];
+  for(let i = 0; i < 15; i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*6+3;
+    p.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+Math.random()*100+'%;background:'+colors[Math.floor(Math.random()*colors.length)]+';animation-duration:'+(Math.random()*10+8)+'s;animation-delay:'+(Math.random()*5)+'s;';
+    container.appendChild(p);
+  }
+})();
+
+// ===== DRAW FORTUNE =====
+function drawFortune(){
+  if(isDrawing) return;
+  isDrawing = true;
+  drawCount++;
+
+  const btn = document.getElementById('drawBtn');
+  const bubble = document.getElementById('speechBubble');
+  const sticks = document.querySelectorAll('.stick');
+
+  // Button state
+  btn.classList.add('drawing');
+  btn.textContent = '🎋 抽签中...';
+
+  // Shake bubble
+  bubble.classList.add('shake');
+  bubble.textContent = '让我帮你摇一摇签筒……';
+  setTimeout(()=> bubble.classList.remove('shake'), 500);
+
+  // Animate sticks
+  sticks.forEach((s, i)=>{
+    setTimeout(()=>{
+      s.classList.add('active');
+      setTimeout(()=> s.classList.remove('active'), 600);
+    }, i * 80);
+  });
+
+  // Show fortune after animation
+  setTimeout(()=>{
+    const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+    const luck = luckyMsgs[Math.floor(Math.random() * luckyMsgs.length)];
+    const blessing = blessings[Math.floor(Math.random() * blessings.length)];
+
+    document.getElementById('fortuneLuck').textContent = luck;
+    document.getElementById('fortuneText').textContent = fortune;
+    document.getElementById('fortuneBlessing').textContent = blessing;
+
+    document.getElementById('fortuneOverlay').classList.add('show');
+
+    // Add to history
+    history.unshift({num: drawCount, text: fortune, luck: luck});
+    if(history.length > 20) history.pop();
+    renderHistory();
+
+    // Reset
+    btn.classList.remove('drawing');
+    btn.textContent = '🎋 再抽一根';
+    bubble.textContent = speeches[Math.floor(Math.random() * speeches.length)];
+    isDrawing = false;
+  }, 1200);
+}
+
+// ===== CLOSE FORTUNE =====
+function closeFortune(e){
+  if(e && e.target !== document.getElementById('fortuneOverlay') && !e.target.classList.contains('fortune-close')) return;
+  document.getElementById('fortuneOverlay').classList.remove('show');
+}
+
+// ===== HISTORY =====
+function renderHistory(){
+  const section = document.getElementById('historySection');
+  const list = document.getElementById('historyList');
+  section.style.display = 'block';
+  list.innerHTML = history.map((h, i)=> 
+    '<div class="history-item" style="animation-delay:'+(i*0.05)+'s"><div class="history-num">'+h.num+'</div><div><span style="color:var(--gold);font-size:.65rem;margin-right:4px">'+h.luck+'</span>'+h.text+'</div></div>'
+  ).join('');
+}
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown', e=>{
+  if(e.code === 'Space' || e.code === 'Enter'){
+    const overlay = document.getElementById('fortuneOverlay');
+    if(overlay.classList.contains('show')){
+      closeFortune();
+    } else {
+      drawFortune();
+    }
+    e.preventDefault();
+  }
+  if(e.code === 'Escape'){
+    closeFortune();
+  }
+});
+
+// ===== MOBILE OPTIMIZATION =====
+// Prevent overscrolling on mobile
+document.body.addEventListener('touchstart', function(e) {
+  if(e.target.closest('.speech-bubble, .draw-btn, .fortune-close, .history-list')) {
+    return;
+  }
+  if(window.scrollY <= 0) {
+    window.scrollTo(0, 1);
+  }
+}, { passive: false });
+
+document.body.addEventListener('touchend', function(e) {
+  if(window.scrollY <= 0) {
+    window.scrollTo(0, 1);
+  }
+}, { passive: false });
+</script>
+</body>
+</html>
